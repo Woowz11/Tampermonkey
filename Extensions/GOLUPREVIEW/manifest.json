@@ -2,17 +2,17 @@
 	"manifest_version": 2,
 	"name": "Lituism Tube Overlay",
 	"version": "1.0",
+	"icons": {
+		"96": "icon.png"
+	},
 	
 	"content_scripts": [
 		{
 			"matches": ["*://www.youtube.com/*"],
-			"js": ["lituism.js"],
-			"run_at": "document_idle"
+			"js"     : ["lituism.js"],
+			"run_at" : "document_idle"
 		}
 	],
 	
-	"permissions": [
-		    "storage",
-		"*://*.youtube.com/*"
-	]
+	"permissions": ["*://*.youtube.com/*"]
 }
