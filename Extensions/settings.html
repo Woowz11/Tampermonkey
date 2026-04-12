@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html lang="en"><head>
-<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<html lang="en">
+
+<head>
     <meta charset="UTF-8">
     <style>
         body {
@@ -60,11 +61,11 @@
 
 <body>
     <div class="popup-container">
-        <h1 id="extension-title">MrBeastify Options</h1>
+        <h1 id="extension-title">TITLE Options</h1>
 
         <!-- Fancy Checkbox with Custom Styles -->
         <label class="fancy-checkbox">
-            <input type="checkbox" id="disableExtension" class="hidden-checkbox" checked="checked">
+            <input type="checkbox" id="disableExtension" class="hidden-checkbox">
             <span class="checkmark"></span>
             <span class="checkbox-text">Extension Enabled</span>
         </label>
@@ -74,7 +75,7 @@
         <!-- Appear Chance Input -->
         <label>
             Appear Chance (%):
-            <input type="number" id="appearChance" min="0" max="100" step="5" value="100">
+            <input type="number" id="appearChance" min="0" max="100" step="5" />
         </label>
 
         <br><br>
@@ -82,15 +83,15 @@
         <!-- Flip Chance Input -->
         <label>
             Flip Chance (%):
-            <input type="number" id="flipChance" min="0" max="100" step="5" value="25">
+            <input type="number" id="flipChance" min="0" max="100" step="5" />
         </label>
 
         <a href="https://ko-fi.com/magicjinn" target="_blank" class="kofi-icon">
-            <img src="settings_files/favicon.png" width="24" height="24">
+            <img src="https://ko-fi.com/favicon.ico" width="24" height="24">
         </a>
     </div>
 
-    <script src="settings_files/settings.js"></script>
+    <script src="settings.js"></script>
+</body>
 
-
-</body></html>
+</html>
