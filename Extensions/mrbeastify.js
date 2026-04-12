@@ -1,3 +1,5 @@
+console.log("MRBEASTIFY LOADED", location.href);
+
 const IMAGES_PATH = "images/";
 let useAlternativeImages;
 let flipBlacklist;
