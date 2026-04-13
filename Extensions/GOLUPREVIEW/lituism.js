@@ -2,20 +2,18 @@ console.log("lity LOADED", location.href);
 
 const EXTENSION_NAME = chrome.runtime.getManifest().name;
 
-let appearChance = 1.00;
-
-const OVERLAY_IMAGES = [
-	"https://woowz11.github.io/woowzsite/source/specialforrandomsite/adadadad.png",
-	"https://woowz11.github.io/woowzsite/source/specialforrandomsite/10056771.889999975_image.png",
-	"https://woowz11.github.io/woowzsite/source/specialforrandomsite/alt1.png",
-	"https://woowz11.github.io/woowzsite/source/specialforrandomsite/alt2.png"
-];
+const OVERLAY_IMAGES = 7;
 
 function applyOverlay(thumbnailElement) {
 	const overlayImage = document.createElement("img");
 	overlayImage.id = EXTENSION_NAME;
 
-	overlayImage.src = OVERLAY_IMAGES[Math.floor(Math.random() * OVERLAY_IMAGES.length)];
+	const videoID = getVideoId(thumbnailElement);
+
+	if(!videoID){ return; }
+
+	const imageIndex = seededRandom(videoID);
+	overlayImage.src = `https://raw.githubusercontent.com/Woowz11/woowzsite/refs/heads/main/source/GOLUPREVIEW/${imageIndex}.png`;
 
 	overlayImage.style.position = "absolute";
 	overlayImage.style.top = overlayImage.style.left = "50%";
@@ -25,6 +23,58 @@ function applyOverlay(thumbnailElement) {
 	overlayImage.style.zIndex = "0";
 
 	thumbnailElement.parentElement.insertBefore(overlayImage,thumbnailElement.nextSibling);
+}
+
+function getVideoId(el) {
+	const a = el.closest("a[href]");
+
+	if (!a) return null;
+
+	const href = a.getAttribute("href");
+
+	if (href.startsWith("/shorts/")) {
+		return null;
+	}
+
+	if (href.startsWith("/watch")) {
+		const url = new URL("https://youtube.com" + href);
+		return url.searchParams.get("v");
+	}
+
+	return null;
+}
+
+function hashCode(str) {
+	let h = 2166136261;
+
+	for (let i = 0; i < str.length; i++) {
+		h ^= str.charCodeAt(i);
+		h = Math.imul(h, 16777619);
+	}
+
+	h += h << 13;
+	h ^= h >>> 7;
+	h += h << 3;
+	h ^= h >>> 17;
+	h += h << 5;
+
+	return h >>> 0;
+}
+
+function mulberry32(seed) {
+	return function() {
+		let t = seed += 0x6D2B79F5;
+		t = Math.imul(t ^ (t >>> 15), t | 1);
+		t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+		return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+	};
+}
+
+function seededRandom(str) {
+	const seed = hashCode(str);
+	const rand = mulberry32(seed);
+
+	return Math.floor(rand() * OVERLAY_IMAGES) + 1;
 }
 
 function FindThumbnails() {
